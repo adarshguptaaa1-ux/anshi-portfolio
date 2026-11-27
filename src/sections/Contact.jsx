@@ -198,24 +198,26 @@ export default function Contact() {
         phone: values.phone.trim(),
         location: values.location.trim(),
         message: values.message.trim(),
+        _honey: new FormData(formRef.current).get('_honey') || '',
       })
-      if (result.status === 'not_configured') {
+      if (result.status === 'activation_required') {
         setStatus({
-          type: 'not-configured',
-          message: 'Enquiry delivery is not set up yet. Your message has not been sent; please try again later.',
+          type: 'activation-required',
+          message: 'FormSubmit requires recipient activation before it can deliver enquiries. Check the recipient inbox for its activation email, then submit this enquiry again. Your details are still here.',
         })
         return
       }
 
       setValues(INITIAL_VALUES)
+      formRef.current?.reset()
       setStatus({
         type: 'success',
         message: 'Thank you. Your enquiry has been sent successfully.',
       })
-    } catch {
+    } catch (error) {
       setStatus({
         type: 'error',
-        message: 'We could not confirm delivery of your enquiry. Please try again later.',
+        message: `${error.message || 'We could not send your enquiry.'} Please try again. Your details are still here.`,
       })
     } finally {
       setIsSubmitting(false)
@@ -257,6 +259,14 @@ export default function Contact() {
               <span>01 — 07</span>
             </div>
             <form ref={formRef} className="contact-form" onSubmit={handleSubmit} noValidate>
+              <input
+                type="text"
+                name="_honey"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ display: 'none' }}
+              />
               <div className="contact-fields-grid">
                 <div className="contact-field">
                   <label htmlFor="contact-name">Full Name <span aria-hidden="true">*</span></label>

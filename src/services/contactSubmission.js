@@ -1,36 +1,46 @@
-const contactEndpoint = import.meta.env.VITE_CONTACT_API_URL?.trim()
+const contactEndpoint = 'https://formsubmit.co/ajax/adarshguptaaa1@gmail.com'
 
 export async function submitEnquiry(enquiry) {
-  if (!contactEndpoint) return { status: 'not_configured' }
-
-  let endpoint
-  try {
-    endpoint = new URL(contactEndpoint, window.location.origin)
-  } catch {
-    throw new Error('The enquiry endpoint is invalid.')
-  }
-
-  const localHttp = endpoint.protocol === 'http:'
-    && ['localhost', '127.0.0.1'].includes(endpoint.hostname)
-  if (endpoint.protocol !== 'https:' && !localHttp) {
-    throw new Error('The enquiry endpoint must use HTTPS.')
-  }
-
-  const response = await fetch(endpoint, {
+  const response = await fetch(contactEndpoint, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(enquiry),
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      'Full Name': enquiry.fullName,
+      'Email Address': enquiry.email,
+      'Phone Number': enquiry.phone,
+      'Type of Enquiry': enquiry.enquiryType,
+      'Event or Performance Date': enquiry.eventDate,
+      Location: enquiry.location,
+      Message: enquiry.message,
+      _subject: 'New Enquiry – Anshi Portfolio',
+      _replyto: enquiry.email,
+      _honey: enquiry._honey || '',
+    }),
   })
 
-  if (!response.ok) throw new Error('The enquiry service returned an error.')
+  if (!response.ok) {
+    throw new Error('The enquiry service could not accept your message.')
+  }
 
   let result
   try {
     result = await response.json()
   } catch {
-    throw new Error('The enquiry service returned an invalid response.')
+    throw new Error('The enquiry service returned an unreadable response.')
   }
 
-  if (result.success !== true) throw new Error('The enquiry service did not confirm delivery.')
+  const confirmed = result?.success === true || result?.success === 'true'
+  const serviceMessage = typeof result?.message === 'string' ? result.message : ''
+  if (confirmed && /activation|verification|verify|activate/i.test(serviceMessage)) {
+    return { status: 'activation_required' }
+  }
+
+  if (!confirmed) {
+    throw new Error('The enquiry service did not confirm delivery.')
+  }
+
   return { status: 'sent' }
 }
