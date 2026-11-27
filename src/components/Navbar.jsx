@@ -5,7 +5,7 @@ import Container from './Container'
 import MobileMenu from './MobileMenu'
 import { brand, navLinks } from '../data/siteConfig'
 
-const SECTION_IDS = ['about', 'services', 'dance-styles', 'portfolio', 'gallery', 'contact']
+const SECTION_IDS = ['about', 'services', 'dance-styles', 'portfolio', 'videos', 'gallery', 'contact']
 
 export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false)

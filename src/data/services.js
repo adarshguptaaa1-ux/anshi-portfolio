@@ -1,3 +1,5 @@
+import { imageAssetManifest } from './imageAssetManifest'
+
 /**
  * Choreography services offered by Anshi Gupta.
  * Update image paths when real photographs are available.
@@ -18,7 +20,7 @@ export const services = [
       'Couple choreography',
       'Wedding dance sequences',
     ],
-    image: '/images/services/wedding-choreography.jpg',
+    image: imageAssetManifest.services.weddingSangeet,
     imageAlt: 'Wedding sangeet dance performance choreographed by Anshi Gupta',
     category: 'Wedding',
     displayOrder: 1,
@@ -36,7 +38,7 @@ export const services = [
       'Song-based choreography',
       'Stage-ready dance sequences',
     ],
-    image: '/images/services/bollywood-choreography.jpg',
+    image: imageAssetManifest.danceStyles.bollywood,
     imageAlt: 'Energetic Bollywood dance performance choreographed by Anshi Gupta',
     category: 'Bollywood',
     displayOrder: 2,
@@ -54,7 +56,7 @@ export const services = [
       'Individual and group routines',
       'Stage performance preparation',
     ],
-    image: '/images/services/school-annual-function.jpg',
+    image: imageAssetManifest.services.schoolGroupRehearsal,
     imageAlt: 'Students performing a coordinated stage dance choreographed by Anshi Gupta',
     category: 'School',
     displayOrder: 3,
@@ -72,7 +74,7 @@ export const services = [
       'Music-based movement',
       'Stage presentation preparation',
     ],
-    image: '/images/services/live-show-choreography.jpg',
+    image: imageAssetManifest.services.liveShowStage,
     imageAlt: 'Professional dancers performing under stage lighting — live show choreography by Anshi Gupta',
     category: 'Live Show',
     displayOrder: 4,
@@ -90,7 +92,7 @@ export const services = [
       'Dance practice',
       'Performance preparation',
     ],
-    image: '/images/services/personal-dance-classes.jpg',
+    image: imageAssetManifest.services.personalDanceClass,
     imageAlt: 'Anshi Gupta teaching a personalised dance session',
     category: 'Classes',
     displayOrder: 5,
@@ -108,7 +110,7 @@ export const services = [
       'Group choreography',
       'Song-based concepts',
     ],
-    image: '/images/services/music-album-choreography.jpg',
+    image: imageAssetManifest.services.musicVideoSet,
     imageAlt: 'Professional music video dance performance choreographed by Anshi Gupta',
     category: 'Music Video',
     displayOrder: 6,
@@ -126,7 +128,7 @@ export const services = [
       'Song interpretation',
       'Performance-oriented movement',
     ],
-    image: '/images/services/movie-song-choreography.jpg',
+    image: imageAssetManifest.services.musicVideoSet,
     imageAlt: 'Cinematic choreography for a movie song production by Anshi Gupta',
     category: 'Film',
     displayOrder: 7,

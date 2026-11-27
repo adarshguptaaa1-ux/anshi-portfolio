@@ -9,8 +9,8 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 
 /* ─── Scroll to contact with service pre-selection ───────── */
 function navigateToContact(serviceTitle) {
-  // Store selected service so Contact section can read it in Step 8
   sessionStorage.setItem('selectedService', serviceTitle)
+  window.dispatchEvent(new Event('contact-service-selected'))
   const el = document.querySelector('#contact')
   if (el) {
     const top = el.getBoundingClientRect().top + window.scrollY - 80
@@ -345,7 +345,7 @@ function ServicesHeader({ inView, reduced }) {
           maxWidth: '52ch',
         }}
       >
-        From personal celebrations to stage and screen — creating expressive dance experiences through movement, rhythm and creativity.
+        Based in Bhopal, Madhya Pradesh, Anshi offers wedding and Sangeet, Bollywood, school, live show, personal class, music album and movie song choreography. Enquiries from nearby cities are welcome.
       </motion.p>
     </div>
   )

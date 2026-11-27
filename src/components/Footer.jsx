@@ -55,6 +55,9 @@ export default function Footer() {
                   <a
                     href={href}
                     style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: '44px',
                       fontFamily: 'var(--font-sans)',
                       fontSize: '0.72rem',
                       fontWeight: 500,

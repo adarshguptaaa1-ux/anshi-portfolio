@@ -1,3 +1,5 @@
+import { imageAssetManifest } from './imageAssetManifest'
+
 /**
  * Dance styles showcased in Anshi Gupta's portfolio.
  * Stable IDs are used for future portfolio section filtering.
@@ -11,7 +13,7 @@ export const danceStyles = [
     subtitle: 'Rhythm. Expression. Energy.',
     description:
       'Colourful, expressive choreography inspired by the energy of Bollywood music, storytelling and performance.',
-    image: '/images/dance-styles/bollywood.jpg',
+    image: imageAssetManifest.danceStyles.bollywood,
     imageAlt: 'Anshi Gupta performing expressive Bollywood choreography',
     displayOrder: 1,
   },
@@ -22,7 +24,7 @@ export const danceStyles = [
     subtitle: 'Freedom. Flow. Expression.',
     description:
       'Contemporary movement and modern dance expression shaped by rhythm, creativity and individual style.',
-    image: '/images/dance-styles/western.jpg',
+    image: imageAssetManifest.danceStyles.western,
     imageAlt: 'Dynamic contemporary Western dance movement choreographed by Anshi Gupta',
     displayOrder: 2,
   },
@@ -33,7 +35,7 @@ export const danceStyles = [
     subtitle: 'Grace. Tradition. Expression.',
     description:
       'An expressive blend of classical-inspired movement and contemporary presentation, celebrating grace, rhythm and storytelling.',
-    image: '/images/dance-styles/semi-classical.jpg',
+    image: imageAssetManifest.danceStyles.semiClassical,
     imageAlt: 'Graceful semi-classical dance performance choreographed by Anshi Gupta',
     displayOrder: 3,
   },
@@ -44,7 +46,7 @@ export const danceStyles = [
     subtitle: 'Beat. Attitude. Power.',
     description:
       'High-energy movement shaped by rhythm, individuality, confidence and musical expression.',
-    image: '/images/dance-styles/hip-hop.jpg',
+    image: imageAssetManifest.danceStyles.hipHop,
     imageAlt: 'High-energy Hip-Hop dance performance choreographed by Anshi Gupta',
     displayOrder: 4,
   },
@@ -55,7 +57,7 @@ export const danceStyles = [
     subtitle: 'Arm Movements. Musicality. Expression.',
     description:
       'An expressive dance style centred around dynamic arm movements, musical interpretation, confidence and individuality.',
-    image: '/images/dance-styles/waacking.jpg',
+    image: imageAssetManifest.danceStyles.waacking,
     imageAlt: 'Expressive Waacking dance performance with dynamic arm movements by Anshi Gupta',
     displayOrder: 5,
   },

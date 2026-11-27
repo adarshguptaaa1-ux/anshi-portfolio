@@ -4,6 +4,7 @@ import './styles/animations.css'
 import Navbar       from './components/Navbar'
 import Footer       from './components/Footer'
 import ScrollToTop  from './components/ScrollToTop'
+import StructuredData from './components/StructuredData'
 
 import Hero         from './sections/Hero'
 import About        from './sections/About'
@@ -18,6 +19,7 @@ import Contact      from './sections/Contact'
 export default function App() {
   return (
     <>
+      <StructuredData />
       <Navbar />
 
       <main id="main-content">

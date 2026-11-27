@@ -61,19 +61,10 @@ function HeroPlaceholder() {
           `,
         }}
       />
-      {/* Subtle grain texture via SVG filter */}
-      <svg style={{ position: 'absolute', width: 0, height: 0 }}>
-        <filter id="grain">
-          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-          <feBlend in="SourceGraphic" mode="multiply" />
-        </filter>
-      </svg>
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          filter: 'url(#grain)',
           opacity: 0.04,
           backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23n)\'/%3E%3C/svg%3E")',
           backgroundSize: '200px 200px',
@@ -120,10 +111,12 @@ function HeroBackground({ reducedMotion }) {
         {(reducedMotion || !hero.videoSrc) && hero.imageSrc && (
           <ImageWithFallback
             src={hero.imageSrc}
+            mobileSrc={hero.imageSrcMobile}
             alt=""
             fallbackLabel="Hero photograph to be added"
             fallback={<HeroPlaceholder />}
             loading="eager"
+            fetchPriority="high"
             wrapperStyle={{ position: 'absolute', inset: 0 }}
             imageStyle={{ objectPosition: hero.imagePosition }}
           />
@@ -143,10 +136,12 @@ function HeroBackground({ reducedMotion }) {
       >
         <ImageWithFallback
           src={hero.imageSrc}
+          mobileSrc={hero.imageSrcMobile}
           alt=""
           fallbackLabel="Hero photograph to be added"
           fallback={<HeroPlaceholder />}
           loading="eager"
+          fetchPriority="high"
           wrapperStyle={{ position: 'absolute', inset: 0 }}
           imageStyle={{ objectPosition: hero.imagePosition }}
         />

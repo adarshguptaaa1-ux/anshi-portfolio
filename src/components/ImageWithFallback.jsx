@@ -53,17 +53,33 @@ export function MediaPlaceholder({
 
 export default function ImageWithFallback({
   src,
+  mobileSrc,
   alt,
   fallback,
   fallbackLabel = 'Photograph to be added',
   loading = 'lazy',
+  fetchPriority = 'auto',
   wrapperStyle,
   imageStyle,
   className,
 }) {
-  const [imageState, setImageState] = useState({ src, failed: false })
+  const sourceKey = `${src || ''}|${mobileSrc || ''}`
+  const [imageState, setImageState] = useState({ sourceKey, failed: false, mobileFailed: false })
+  const currentImageState = imageState.sourceKey === sourceKey
+    ? imageState
+    : { failed: false, mobileFailed: false }
   const hasSource = Boolean(src)
-  const hasFailed = hasSource && imageState.src === src && imageState.failed
+  const hasFailed = hasSource && currentImageState.failed
+
+  function handleImageError(event) {
+    const mobileSourceUrl = mobileSrc ? new URL(mobileSrc, document.baseURI).href : null
+    if (mobileSourceUrl && event.currentTarget.currentSrc === mobileSourceUrl && !currentImageState.mobileFailed) {
+      setImageState({ sourceKey, failed: false, mobileFailed: true })
+      return
+    }
+
+    setImageState({ sourceKey, failed: true, mobileFailed: currentImageState.mobileFailed })
+  }
 
   return (
     <div
@@ -77,20 +93,27 @@ export default function ImageWithFallback({
       }}
     >
       {hasSource && !hasFailed ? (
-        <img
-          src={src}
-          alt={alt}
-          loading={loading}
-          onError={() => setImageState({ src, failed: true })}
-          className={className}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            display: 'block',
-            ...imageStyle,
-          }}
-        />
+        <picture style={{ display: 'block', width: '100%', height: '100%' }}>
+          {mobileSrc && !currentImageState.mobileFailed && (
+            <source media="(max-width: 767px)" srcSet={mobileSrc} />
+          )}
+          <img
+            src={src}
+            alt={alt}
+            loading={loading}
+            decoding="async"
+            fetchPriority={fetchPriority}
+            onError={handleImageError}
+            className={className}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              display: 'block',
+              ...imageStyle,
+            }}
+          />
+        </picture>
       ) : (
         <div
           role="img"
