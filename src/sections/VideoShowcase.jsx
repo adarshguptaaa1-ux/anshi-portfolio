@@ -6,6 +6,10 @@ import ImageWithFallback, { MediaPlaceholder } from '../components/ImageWithFall
 import { videoCategories, videoContent, videos } from '../data/videos'
 
 function getVideoSource(video) {
+  if (typeof video.localSrc === 'string' && /^\/videos\/[a-zA-Z0-9_./-]+\.mp4$/.test(video.localSrc)) {
+    return { localSrc: video.localSrc }
+  }
+
   if (!video.videoUrl || !video.platform) return null
 
   try {
@@ -109,7 +113,7 @@ function VideoPlayerModal({ video, onClose, reducedMotion }) {
       if (event.key !== 'Tab') return
 
       const focusable = dialogRef.current?.querySelectorAll(
-        'button:not([disabled]), a[href], iframe',
+        'button:not([disabled]), a[href], iframe, video[controls]',
       )
       if (!focusable?.length) return
 
@@ -170,7 +174,14 @@ function VideoPlayerModal({ video, onClose, reducedMotion }) {
             </button>
           </div>
 
-          {source ? (
+          {source?.localSrc ? (
+            <div className="videos-player-frame">
+              <video controls playsInline preload="metadata" poster={video.thumbnail || undefined}>
+                <source src={source.localSrc} type="video/mp4" />
+                Your browser does not support HTML video.
+              </video>
+            </div>
+          ) : source ? (
             <div className="videos-player-frame">
               <iframe
                 src={source.embedUrl}
@@ -192,7 +203,7 @@ function VideoPlayerModal({ video, onClose, reducedMotion }) {
             {video.description && (
               <p id="videos-player-description">{video.description}</p>
             )}
-            {source && (
+            {source && !source.localSrc && (
               <a href={source.externalUrl} target="_blank" rel="noopener noreferrer">
                 Open on {source.platformLabel}
                 <ArrowUpRight size={15} aria-hidden="true" />

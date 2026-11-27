@@ -48,9 +48,9 @@ export const regionalServiceAreas = {
  * official Instagram profile URL. Empty values are intentionally hidden.
  */
 export const contactDetails = {
-  email: 'anshi@gmail.com',
-  phone: '7898713369',
-  whatsappNumber: '7898713369',
+  email: 'artistanshigupta98@gmail.com',
+  phone: '9575464156',
+  whatsappNumber: '9575464156',
   instagramUrl: 'https://www.instagram.com/anshi_minimax',
   serviceArea: 'Bhopal, Madhya Pradesh, India',
 }
@@ -69,7 +69,7 @@ export const hero = {
   type: 'image',
   imageSrc: imageAssetManifest.hero.desktop,
   imageSrcMobile: imageAssetManifest.hero.mobile,
-  imageAlt: 'Anshi Gupta — Professional Choreographer',
+  imageAlt: 'Group portrait in coordinated traditional attire outdoors',
   imagePosition: 'center 20%',
   videoSrc: null,          // e.g. '/videos/hero-reel.mp4'
 }
@@ -97,6 +97,7 @@ export const navLinks = [
   { label: 'Dance Styles', href: '#dance-styles' },
   { label: 'Portfolio',    href: '#portfolio' },
   { label: 'Videos',       href: '#videos' },
+  { label: 'Reviews',      href: '#testimonials' },
   { label: 'Gallery',      href: '#gallery' },
   { label: 'Contact',      href: '#contact' },
 ]

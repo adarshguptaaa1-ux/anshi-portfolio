@@ -1,26 +1,39 @@
+import { videoAssetManifest } from './videoAssetManifest'
+
 /**
- * Add approved video links and verified details here when supplied.
- * Do not add demo videos, unverified credits, titles, or engagement figures.
+ * Use only supplied video files and verified details.
+ * Do not add demo videos, speaker identities, quotes, or unverified credits.
  *
- * Each entry supports: id, title, category, description, videoUrl, platform,
- * thumbnail, thumbnailAlt, featured, and displayOrder.
+ * Choreography videos are served locally from the public/videos directory.
  */
-export const videos = []
+export const videos = [
+  ...videoAssetManifest.wedding.map((video) => ({
+    ...video,
+    category: 'Wedding & Sangeet',
+    localSrc: video.src,
+    thumbnailAlt: video.thumbnailAlt,
+    featured: video.displayOrder === 1,
+  })),
+  ...videoAssetManifest.school.map((video) => ({
+    ...video,
+    category: 'School Choreography',
+    localSrc: video.src,
+    thumbnailAlt: video.thumbnailAlt,
+    featured: video.displayOrder === 1,
+  })),
+]
+
+export const testimonials = videoAssetManifest.reviews
 
 export const videoCategories = [
-  'Wedding Choreography',
-  'Bollywood',
-  'Live Performances',
-  'Music Videos',
-  'Dance Styles',
+  'Wedding & Sangeet',
+  'School Choreography',
 ]
 
 export const videoContent = {
   eyebrow: 'The Art of Movement',
-  heading: 'Watch the Stories Unfold',
-  description:
-    'From expressive choreography to unforgettable performances, discover dance through motion.',
-  emptyHeading: 'Some stories are best experienced in motion.',
-  emptyDescription:
-    'Choreography reels, performance videos and creative collaborations will be featured here.',
+  heading: 'Choreography in Motion',
+  description: 'Wedding & Sangeet and school choreography videos.',
+  emptyHeading: 'Choreography films will appear here.',
+  emptyDescription: 'Wedding & Sangeet and school choreography videos will be featured when available.',
 }

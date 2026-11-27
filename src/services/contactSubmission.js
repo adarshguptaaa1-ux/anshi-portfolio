@@ -1,4 +1,4 @@
-const contactEndpoint = 'https://formsubmit.co/ajax/adarshguptaaa1@gmail.com'
+const contactEndpoint = 'https://formsubmit.co/ajax/artistanshigupta98@gmail.com'
 
 export async function submitEnquiry(enquiry) {
   const response = await fetch(contactEndpoint, {

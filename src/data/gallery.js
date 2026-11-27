@@ -5,7 +5,19 @@
  * Each entry supports: id, title, category, description, image, imageAlt,
  * displayOrder, and optional verified year and location.
  */
-export const gallery = []
+import { imageAssetManifest } from './imageAssetManifest'
+
+export const gallery = [
+  {
+    id: 'school-stage-performance',
+    title: 'School Stage Performance',
+    category: 'Performances',
+    description: 'Students perform together on a lit stage.',
+    image: imageAssetManifest.gallery.schoolStagePerformance,
+    imageAlt: 'Students in school uniforms performing on a lit stage',
+    displayOrder: 1,
+  },
+]
 
 export const galleryCategories = [
   'Performances',

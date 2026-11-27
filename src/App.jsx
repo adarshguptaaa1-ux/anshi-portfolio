@@ -12,6 +12,7 @@ import Services     from './sections/Services'
 import DanceStyles  from './sections/DanceStyles'
 import Portfolio    from './sections/Portfolio'
 import VideoShowcase from './sections/VideoShowcase'
+import ClientTestimonials from './sections/ClientTestimonials'
 import PhotoGallery from './sections/PhotoGallery'
 import WhyAnshi     from './sections/WhyAnshi'
 import Contact      from './sections/Contact'
@@ -29,6 +30,7 @@ export default function App() {
         <DanceStyles />
         <Portfolio />
         <VideoShowcase />
+        <ClientTestimonials />
         <PhotoGallery />
         <WhyAnshi />
         <Contact />
